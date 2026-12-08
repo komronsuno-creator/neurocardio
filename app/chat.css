@@ -1174,3 +1174,15 @@
 }
 .appt-bot .ico { width: 17px; height: 17px; }
 .appt-bot:hover { opacity: 0.75; }
+
+/* ============ TELEGRAM: TO'LIQ EKRAN ============ */
+/* Telegram'ning yopish/menyu tugmalari va telefon "chelka"si ostida sayt qolib ketmasin */
+html.tg-full {
+  --tg-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
+}
+html.tg-full body {
+  padding-top: var(--tg-top);
+}
+html.tg-full .nav-area {
+  top: calc(var(--tg-top) + 8px);
+}

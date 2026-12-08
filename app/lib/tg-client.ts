@@ -10,6 +10,9 @@ export type TgWebApp = {
   version: string;
   ready(): void;
   expand(): void;
+  platform?: string;
+  isFullscreen?: boolean;
+  requestFullscreen?: () => void;
   isVersionAtLeast(v: string): boolean;
   disableVerticalSwipes?: () => void;
   setHeaderColor(color: string): void;

@@ -55,6 +55,9 @@ export default function TelegramBridge() {
       else wa.openLink(url.toString());
     };
 
+    // To'liq ekran: Telegram yuqori paneli o'rniga sayt butun ekranni egallaydi
+    const onFullscreen = () => root.classList.toggle("tg-full", !!wa?.isFullscreen);
+
     const themeObserver = new MutationObserver(paint);
 
     const stop = whenTelegram((app) => {
@@ -64,6 +67,12 @@ export default function TelegramBridge() {
         app.expand();
         // Pastga surganda ilova tasodifan yopilmasin
         if (app.isVersionAtLeast("7.7")) app.disableVerticalSwipes?.();
+        // Telefonda to'liq ekran (kompyuterdagi Telegram'da oddiy oyna qoladi)
+        if (app.isVersionAtLeast("8.0") && (app.platform === "ios" || app.platform === "android")) {
+          app.onEvent("fullscreenChanged", onFullscreen);
+          if (app.isFullscreen) onFullscreen();
+          else app.requestFullscreen?.();
+        }
       } catch {}
 
       // Birinchi kirishda Telegram rejimi, keyin foydalanuvchi tanlovi saqlanadi
@@ -86,6 +95,7 @@ export default function TelegramBridge() {
     return () => {
       stop();
       wa?.offEvent("themeChanged", onTheme);
+      wa?.offEvent("fullscreenChanged", onFullscreen);
       themeObserver.disconnect();
       document.removeEventListener("click", onClick, true);
     };
